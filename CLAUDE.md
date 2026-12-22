@@ -1,22 +1,14 @@
-# Landing Page — Automatech
+# Site da Automatech (landing.automatech.sbs)
 
-## Objetivo
-Landing page de conversão para a Automatech — automação de atendimento via WhatsApp para qualquer nicho de negócio.
+## O que é este repositório
+Só a cópia publicada do site. O EasyPanel monta a imagem pelo `Dockerfile` (nginx) a partir deste repositório.
 
-## Stack
-- HTML, CSS, JS puro (sem frameworks)
-- Deploy via EasyPanel
+O site é feito e editado em `~/projetos/automatech-site-cinematografico/site`. Para atualizar, copie de lá só os arquivos que a página usa (`index.html`, `estilo.css`, `nova.css`, `nova.js`, `site.js`, `app.js`, `config.js`, `assets/logo-robo.png` e `video/`), sem `antiga.html` e sem `assets/frames/`.
 
-## Identidade visual
-- Tema escuro: fundo `#0C1117`, cards `#141B24`
-- Cor principal: ciano `#00D4FF`
-- CTA: verde WhatsApp `#4ADE80`
-- Destaque garantia: amarelo `#F5A623`
-- Fonte: Inter (Google Fonts)
+A landing antiga (fundo `#0C1117`, fonte Inter) foi substituída em 21/12/2026 e está guardada na tag `landing-antiga`.
 
 ## Regras
-- Não alterar cores sem aprovação
-- Não alterar preços (setup R$450, mensalidade R$289) sem aprovação
-- Não alterar número de WhatsApp sem aprovação
-- Imagens ficam em /assets/
-- Mobile-first obrigatório
+- A identidade visual é a da skill `automatech-identidade-visual`.
+- Não alterar preços (implantação R$ 450, mensalidade R$ 289) sem aprovação.
+- Não alterar o número de WhatsApp sem aprovação.
+- Push só com pedido do Thomaz.

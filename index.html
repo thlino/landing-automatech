@@ -1,530 +1,306 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automatech — Atendimento automático 24h pelo WhatsApp</title>
-  <meta name="description" content="Automatech atende, agenda e lembra pelo WhatsApp do seu negócio, 24 horas por dia. Para barbearias, clínicas, academias e qualquer negócio.">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0C1117">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Automatech — Atendimento automático 24h pelo WhatsApp">
-  <meta property="og:description" content="Seu cliente chama às 2h47. Quem responde? Automatech atende, agenda e lembra pelo WhatsApp do seu negócio, 24 horas por dia.">
-  <meta property="og:url" content="https://automatech.com.br">
-  <meta property="og:locale" content="pt_BR">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Automatech — Atendimento automático 24h pelo WhatsApp">
-  <meta name="twitter:description" content="Seu cliente chama às 2h47. Quem responde? Automatech atende, agenda e lembra 24h por dia.">
-
-  <!-- Favicon SVG inline -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' stroke='%2300D4FF' stroke-width='2.5' fill='%230C1117'/><circle cx='22' cy='10' r='5' fill='%2300D4FF'/></svg>">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Automatech · Sites e automação para o seu negócio</title>
+  <meta name="description" content="A Automatech cria a página do seu negócio e coloca um atendente de IA no seu WhatsApp, 24 horas por dia.">
+  <meta property="og:title" content="Automatech">
+  <meta property="og:description" content="Sites e automação para o seu negócio">
+  <meta property="og:image" content="https://landing.automatech.sbs/video/robo-final.jpg">
+  <meta property="og:url" content="https://landing.automatech.sbs/">
+  <meta name="theme-color" content="#050F1C">
+  <link rel="icon" type="image/png" href="assets/logo-robo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <noscript><style>.anim,.hero__time,.chat__msg{opacity:1;transform:none;}</style></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="video/robo-inicio.jpg">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="nova.css">
 </head>
 <body>
 
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-  <!-- ==================== HEADER ==================== -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <div class="header__brand">
-        <svg class="header__logo" width="32" height="32" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="14" stroke="#00D4FF" stroke-width="2.5"/>
-          <circle cx="22" cy="10" r="5" fill="#00D4FF"/>
-        </svg>
-        <span class="header__name">automatech</span>
-      </div>
-      <div class="header__badge">
-        <span class="pulse-dot"></span>
-        agente ativo · 24h por dia
-      </div>
-      <a href="https://wa.me/5518996950285?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Automatech" class="btn btn--cta header__cta" target="_blank" rel="noopener">
-        Falar no WhatsApp
-      </a>
-    </div>
-  </header>
-
-  <!-- ==================== HERO ==================== -->
-  <section class="hero" id="hero">
-    <div class="hero__grid-bg"></div>
-    <div class="container hero__content">
-      <div class="hero__time" id="hero-time">02:47</div>
-      <h1 class="hero__title">Seu cliente chama às 2h47.<br>Quem responde?</h1>
-      <p class="hero__sub">Automatech atende, agenda e lembra pelo WhatsApp do seu negócio, 24 horas por dia.</p>
-      <a href="https://wa.me/5518996950285?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Automatech" class="btn btn--cta btn--lg" target="_blank" rel="noopener">
-        Falar no WhatsApp
-        <span class="btn__sub">(18) 99695-0285</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ==================== CHAT SIMULATION ==================== -->
-  <section class="section chat-section" id="chat">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Assim funciona,<br>de madrugada.</h2>
-      <div class="chat anim" data-anim="fade-up">
-        <div class="chat__header">
-          <span>Sua barbearia</span>
-          <span>respondendo sozinho</span>
-        </div>
-        <div class="chat__messages" id="chat-messages">
-          <div class="chat__msg chat__msg--client" data-delay="0">
-            <p>Tem horário amanhã à tarde?</p>
-            <span class="chat__time">23:12</span>
-          </div>
-          <div class="chat__msg chat__msg--bot" data-delay="600">
-            <p>Amanhã, 17h, com o Rafa. Te lembro hoje à noite.</p>
-            <span class="chat__time">23:12</span>
-          </div>
-          <div class="chat__msg chat__msg--client" data-delay="1200">
-            <p>Dá pra cortar sexta de manhã?</p>
-            <span class="chat__time">02:47</span>
-          </div>
-          <div class="chat__msg chat__msg--bot" data-delay="1800">
-            <p>Sexta, 9h30. Te lembro na quinta.</p>
-            <span class="chat__time">02:47</span>
-          </div>
-          <div class="chat__msg chat__msg--client" data-delay="2400">
-            <p>Preciso cancelar o de hoje</p>
-            <span class="chat__time">06:20</span>
-          </div>
-          <div class="chat__msg chat__msg--bot" data-delay="3000">
-            <p>Cancelado. Quer remarcar? Tenho amanhã, 8h.</p>
-            <span class="chat__time">06:20</span>
-          </div>
-        </div>
-      </div>
-      <p class="chat__note anim" data-anim="fade-up">Simulação com mensagens de exemplo. O atendimento é ajustado ao seu negócio: barbearia, clínica, academia ou escola.</p>
-    </div>
-  </section>
-
-  <!-- ==================== AGENT MAP ==================== -->
-  <section class="section agent-map-section" id="agent-map">
-    <canvas class="agent-map__bg-canvas" id="agent-map-bg" aria-hidden="true"></canvas>
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Um agente. Cinco funções.</h2>
-      <p class="section__sub anim" data-anim="fade-up">Tudo acontece automaticamente no WhatsApp do seu negócio.</p>
-      <div class="agent-map__scene" id="agent-map-scene">
-        <svg class="agent-map__svg" id="agent-map-svg" aria-hidden="true"></svg>
-
-        <!-- Orbe central -->
-        <div class="agent-map__orb" id="agent-map-center">
-          <div class="agent-map__orb-ring agent-map__orb-ring--1"></div>
-          <div class="agent-map__orb-ring agent-map__orb-ring--2"></div>
-          <div class="agent-map__orb-core">
-            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-              <circle cx="19" cy="19" r="17" stroke="#00D4FF" stroke-width="1.5"/>
-              <circle cx="24" cy="12" r="4.5" fill="#00D4FF"/>
-              <rect x="10" y="20" width="17" height="2" rx="1" fill="#00D4FF"/>
-              <rect x="10" y="26" width="11" height="2" rx="1" fill="#00D4FF"/>
-            </svg>
-            <span class="agent-map__orb-label">Agente IA</span>
-          </div>
-        </div>
-
-        <!-- Nós satélites -->
-        <div class="agent-map__node-wrap" data-node="0">
-          <div class="agent-map__node">
-            <span class="agent-map__icon">📲</span>
-            <span class="agent-map__label">Atendimento</span>
-            <span class="agent-map__desc">24h pelo WhatsApp</span>
-          </div>
-        </div>
-        <div class="agent-map__node-wrap" data-node="1">
-          <div class="agent-map__node">
-            <span class="agent-map__icon">📅</span>
-            <span class="agent-map__label">Agendamento</span>
-            <span class="agent-map__desc">Marca sozinho</span>
-          </div>
-        </div>
-        <div class="agent-map__node-wrap" data-node="2">
-          <div class="agent-map__node">
-            <span class="agent-map__icon">🔔</span>
-            <span class="agent-map__label">Lembretes</span>
-            <span class="agent-map__desc">Reduz faltas</span>
-          </div>
-        </div>
-        <div class="agent-map__node-wrap" data-node="3">
-          <div class="agent-map__node">
-            <span class="agent-map__icon">💬</span>
-            <span class="agent-map__label">Qualificação</span>
-            <span class="agent-map__desc">Filtra leads</span>
-          </div>
-        </div>
-        <div class="agent-map__node-wrap" data-node="4">
-          <div class="agent-map__node">
-            <span class="agent-map__icon">📊</span>
-            <span class="agent-map__label">Relatórios</span>
-            <span class="agent-map__desc">Tudo registrado</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== NICHOS ==================== -->
-  <section class="section niches-section" id="nichos">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Para qualquer tipo de negócio</h2>
-      <div class="niches-grid">
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">✂️</div>
-          <span>Barbearia</span>
-        </div>
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">🏥</div>
-          <span>Clínica</span>
-        </div>
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">🏋️</div>
-          <span>Academia</span>
-        </div>
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">🎓</div>
-          <span>Escola</span>
-        </div>
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">🐾</div>
-          <span>Pet Shop</span>
-        </div>
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">🍽️</div>
-          <span>Restaurante</span>
-        </div>
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">💼</div>
-          <span>Escritório</span>
-        </div>
-        <div class="niche-card anim" data-anim="fade-up">
-          <div class="niche-card__icon">💇</div>
-          <span>Salão</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CONTADORES ==================== -->
-  <section class="section counters-section" id="numeros">
-    <div class="container">
-      <div class="counters-grid">
-        <div class="counter anim" data-anim="fade-up">
-          <div class="counter__value" data-target="24">0</div>
-          <span class="counter__unit">h por dia</span>
-          <p class="counter__label">Atendimento ininterrupto</p>
-        </div>
-        <div class="counter anim" data-anim="fade-up">
-          <div class="counter__value" data-target="3">0</div>
-          <span class="counter__unit">seg</span>
-          <p class="counter__label">Tempo médio de resposta</p>
-        </div>
-        <div class="counter anim" data-anim="fade-up">
-          <div class="counter__value" data-target="0">0</div>
-          <span class="counter__unit">faltas esquecidas</span>
-          <p class="counter__label">Com lembrete automático</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SERVIÇOS ==================== -->
-  <section class="section services-section" id="servicos">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">O que você recebe</h2>
-      <div class="services-grid">
-        <div class="service-card anim" data-anim="slide-left">
-          <span class="service-card__tag">whatsapp</span>
-          <h3>Agenda sozinho, 24h</h3>
-          <p>O cliente chama, vê os horários livres e marca.</p>
-        </div>
-        <div class="service-card anim" data-anim="slide-right">
-          <span class="service-card__tag">atendimento</span>
-          <h3>Responde como gente</h3>
-          <p>Tira dúvidas e sugere horário, no seu número de sempre.</p>
-        </div>
-        <div class="service-card anim" data-anim="slide-left">
-          <span class="service-card__tag">lembrete</span>
-          <h3>Avisa 24h antes</h3>
-          <p>Cliente esquece menos, você perde menos.</p>
-        </div>
-        <div class="service-card anim" data-anim="slide-right">
-          <span class="service-card__tag">painel</span>
-          <h3>Tudo em tempo real</h3>
-          <p>Login só seu: agendados, realizados e cancelados.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== ANTES / DEPOIS ==================== -->
-  <section class="section compare-section" id="compare">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Antes vs. Depois</h2>
-      <div class="compare-grid">
-        <div class="compare-card compare-card--before anim" data-anim="slide-left">
-          <h3 class="compare-card__label">Antes</h3>
-          <ul>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#ff4d4d" stroke-width="2"/><path d="M7 7l6 6M13 7l-6 6" stroke="#ff4d4d" stroke-width="2" stroke-linecap="round"/></svg>
-              Agenda no caderno
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#ff4d4d" stroke-width="2"/><path d="M7 7l6 6M13 7l-6 6" stroke="#ff4d4d" stroke-width="2" stroke-linecap="round"/></svg>
-              Cliente liga e ninguém atende
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#ff4d4d" stroke-width="2"/><path d="M7 7l6 6M13 7l-6 6" stroke="#ff4d4d" stroke-width="2" stroke-linecap="round"/></svg>
-              Falta sem aviso
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#ff4d4d" stroke-width="2"/><path d="M7 7l6 6M13 7l-6 6" stroke="#ff4d4d" stroke-width="2" stroke-linecap="round"/></svg>
-              Horário vazio = dinheiro perdido
-            </li>
-          </ul>
-        </div>
-        <div class="compare-card compare-card--after anim" data-anim="slide-right">
-          <h3 class="compare-card__label">Depois</h3>
-          <ul>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#00D4FF" stroke-width="2"/><path d="M6 10l3 3 5-5" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Agenda automática 24h
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#00D4FF" stroke-width="2"/><path d="M6 10l3 3 5-5" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              WhatsApp responde sempre
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#00D4FF" stroke-width="2"/><path d="M6 10l3 3 5-5" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Lembrete automático
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#00D4FF" stroke-width="2"/><path d="M6 10l3 3 5-5" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Agenda cheia = receita garantida
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== ROI ==================== -->
-  <section class="section roi-section" id="roi">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Quanto custa um<br>horário vazio?</h2>
-      <div class="roi-box anim" data-anim="fade-up">
-        <span class="roi-box__label">exemplo — se você evitar 6 faltas por mês:</span>
-        <div class="roi-box__value" id="roi-value">R$ 300</div>
-        <p class="roi-box__calc">6 faltas × R$ 50 cada = R$ 300 recuperados</p>
-        <p class="roi-box__compare">A mensalidade é R$ 289. <strong>Sobram R$ 11 no primeiro mês.</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CTA INTERMEDIÁRIO ==================== -->
-  <section class="section mid-cta-section">
-    <div class="container" style="text-align: center;">
-      <a href="#diagnostico" class="btn btn--cta btn--lg anim" data-anim="fade-up">
-        Quero automatizar meu negócio
-      </a>
-    </div>
-  </section>
-
-  <!-- ==================== PREÇOS ==================== -->
-  <section class="section pricing-section" id="precos">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Preço claro,<br>sem fidelidade.</h2>
-      <div class="pricing-grid">
-        <div class="pricing-card anim" data-anim="slide-left">
-          <span class="pricing-card__tag">implantação · pagamento único</span>
-          <div class="pricing-card__price">R$ 450</div>
-          <p>Configuração completa, WhatsApp + IA, painel com login e treinamento.</p>
-        </div>
-        <div class="pricing-card anim" data-anim="slide-right">
-          <span class="pricing-card__tag">mensalidade · sem fidelidade</span>
-          <div class="pricing-card__price">R$ 289</div>
-          <p>Manutenção, suporte pelo WhatsApp, atualizações e backup dos dados.</p>
-        </div>
-      </div>
-      <div class="guarantee-box anim" data-anim="fade-up">
-        <p><strong>Sem fidelidade e sem multa.</strong> Mensalidade paga adiantada. Garantia de 7 dias: se não gostar na primeira semana, devolvemos 100% do que você pagou. Depois dos 7 dias, o setup não é reembolsável.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== COMO COMEÇA ==================== -->
-  <section class="section steps-section" id="passos">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Como começa</h2>
-      <div class="steps-grid">
-        <div class="step anim" data-anim="fade-up">
-          <span class="step__number">1</span>
-          <h3>Você aprova</h3>
-          <p>Fechamos o contrato em minutos.</p>
-        </div>
-        <div class="step anim" data-anim="fade-up">
-          <span class="step__number">2</span>
-          <h3>Paga o setup</h3>
-          <p>Começamos a implantação em até 24h.</p>
-        </div>
-        <div class="step anim" data-anim="fade-up">
-          <span class="step__number">3</span>
-          <h3>A gente conecta</h3>
-          <p>WhatsApp, IA, painel e base de dados.</p>
-        </div>
-        <div class="step anim" data-anim="fade-up">
-          <span class="step__number">4</span>
-          <h3>Vídeo de 30 min</h3>
-          <p>Você aprende a usar e já está no ar.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FORMULÁRIO ==================== -->
-  <section class="section form-section" id="diagnostico">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Diagnóstico gratuito<br>do seu negócio</h2>
-      <p class="section__sub anim" data-anim="fade-up">Preencha e te respondo pessoalmente pelo WhatsApp.</p>
-      <form class="diag-form anim" data-anim="fade-up" id="diag-form">
-        <div class="diag-form__field">
-          <label for="nome">Seu nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Ex: João" required>
-        </div>
-        <div class="diag-form__field">
-          <label for="negocio">Tipo de negócio</label>
-          <input type="text" id="negocio" name="negocio" placeholder="Ex: Barbearia, clínica, academia..." required>
-        </div>
-        <div class="diag-form__field">
-          <label for="whatsapp">Seu WhatsApp</label>
-          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
-        </div>
-        <div class="diag-form__field">
-          <label for="dor">Qual sua maior dor hoje?</label>
-          <textarea id="dor" name="dor" rows="3" placeholder="Ex: Clientes faltam muito, não consigo responder todo mundo..."></textarea>
-        </div>
-        <button type="submit" class="btn btn--cta btn--lg btn--full">Quero meu diagnóstico</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- ==================== FAQ ==================== -->
-  <section class="section faq-section" id="faq">
-    <div class="container">
-      <h2 class="section__title anim" data-anim="fade-up">Perguntas frequentes</h2>
-      <div class="faq-list anim" data-anim="fade-up">
-        <div class="faq-item">
-          <button class="faq-item__question" aria-expanded="false">
-            Funciona para qualquer tipo de negócio?
-            <svg class="faq-item__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__answer">
-            <p>Sim. Barbearia, clínica, academia, escola, pet shop, restaurante, escritório — qualquer negócio que trabalhe com agendamento ou atendimento por WhatsApp.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-item__question" aria-expanded="false">
-            Quanto custa?
-            <svg class="faq-item__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__answer">
-            <p>Implantação de R$ 450 (pagamento único) + mensalidade de R$ 289 sem fidelidade. Sem multa, sem surpresa.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-item__question" aria-expanded="false">
-            Preciso trocar meu número do WhatsApp?
-            <svg class="faq-item__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__answer">
-            <p>Não. A automação funciona no seu número de sempre. Seus clientes continuam falando com o mesmo contato.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-item__question" aria-expanded="false">
-            E se eu não gostar?
-            <svg class="faq-item__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__answer">
-            <p>Garantia de 7 dias. Se não gostar na primeira semana, devolvemos 100% do que você pagou. Sem burocracia.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-item__question" aria-expanded="false">
-            Quanto tempo leva para implantar?
-            <svg class="faq-item__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__answer">
-            <p>Em até 24 horas após a aprovação. Você faz um vídeo de 30 minutos com a gente e já sai usando.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-item__question" aria-expanded="false">
-            Preciso entender de tecnologia?
-            <svg class="faq-item__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-item__answer">
-            <p>Zero. A gente configura tudo. Você só precisa saber usar o WhatsApp — e olhar seu painel quando quiser.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CTA FINAL ==================== -->
-  <section class="section cta-section" id="cta-final">
-    <div class="hero__grid-bg"></div>
-    <div class="container cta-section__content">
-      <h2 class="cta-section__title anim" data-anim="fade-up">Sua agenda pode<br>trabalhar esta noite.</h2>
-      <p class="cta-section__sub anim" data-anim="fade-up">Me chama no WhatsApp. Respondo pessoalmente.</p>
-      <a href="https://wa.me/5518996950285?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Automatech" class="btn btn--cta btn--lg anim" data-anim="fade-up" target="_blank" rel="noopener">
-        Falar no WhatsApp
-        <span class="btn__sub">(18) 99695-0285</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__brand">
-        <svg class="footer__logo" width="24" height="24" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="14" stroke="#00D4FF" stroke-width="2.5"/>
-          <circle cx="22" cy="10" r="5" fill="#00D4FF"/>
-        </svg>
-        <span>automatech</span>
-      </div>
-      <p class="footer__location">Presidente Prudente, SP</p>
-    </div>
-  </footer>
-
-  <!-- ==================== WHATSAPP FLOAT ==================== -->
-  <a href="https://wa.me/5518996950285?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Automatech" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-    </svg>
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Automatech, início">
+    <img src="assets/logo-robo.png" alt="" class="marca-logo" width="44" height="44">
+    <span class="marca-texto">automatech</span>
   </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#servicos">Serviços</a>
+    <a href="#conversa">Conversa de exemplo</a>
+    <a href="#preco">Preço</a>
+  </nav>
+  <a href="https://wa.me/5518996950285" data-whats class="botao botao--topo">Falar no WhatsApp</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
 
-  <!-- ==================== EXIT POPUP ==================== -->
-  <div class="popup-overlay" id="exit-popup" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-    <div class="popup">
-      <button class="popup__close" id="popup-close" aria-label="Fechar">&times;</button>
-      <h3 class="popup__title" id="popup-title">Vai sair?<br>Seu concorrente já automatizou.</h3>
-      <p class="popup__sub">Peça um diagnóstico gratuito em 30 segundos.</p>
-      <form class="popup__form" id="popup-form">
-        <input type="text" name="popup-nome" placeholder="Seu nome" required>
-        <input type="tel" name="popup-whatsapp" placeholder="Seu WhatsApp" required>
-        <button type="submit" class="btn btn--cta btn--full">Quero meu diagnóstico</button>
-      </form>
-      <button class="popup__dismiss" id="popup-dismiss">Não, prefiro continuar perdendo clientes</button>
+<main>
+  <section id="inicio" class="abertura" aria-label="Abertura">
+    <div class="abertura-texto">
+      <h1>Seu WhatsApp responde até de madrugada</h1>
+      <p class="apoio">Um atendente de IA marca horários no número que você já usa. Também criamos o site do seu negócio. Para clínicas, barbearias, escolas e academias.</p>
+      <div class="acoes">
+        <a href="https://wa.me/5518996950285" data-whats class="botao">Falar no WhatsApp</a>
+        <a href="#servicos" class="botao botao--secundario">Ver os serviços</a>
+      </div>
     </div>
-  </div>
+    <div class="abertura-midia">
+      <video class="abertura-video" muted playsinline preload="auto" width="1280" height="720"
+        poster="video/robo-inicio.jpg"
+        data-desktop="video/robo-desktop.mp4" data-celular="video/robo-celular.mp4" data-final="video/robo-final.jpg"
+        aria-label="Robô da Automatech monta a tela de um site e acende o atendente num celular"></video>
+    </div>
+  </section>
 
-  <script src="js/main.js"></script>
+  <section id="servicos" class="secao" data-secao="servicos">
+    <div class="contem">
+      <h2 data-revelar>Dois serviços, juntos ou separados</h2>
+      <div class="servicos" data-revelar>
+        <article class="servico">
+          <div class="cena" role="img" aria-label="Exemplo de landing page de uma barbearia, com botão para agendar no WhatsApp">
+            <div class="lp">
+              <div class="lp-topo"><p class="t-marca">Sua barbearia</p><span class="lp-agendar">Agendar</span></div>
+              <p class="t-titulo">Seu corte marcado pelo WhatsApp</p>
+              <p class="lp-apoio">Escolha o horário e confirme em segundos.</p>
+              <span class="t-botao">Agendar no WhatsApp</span>
+              <ul class="lp-servicos"><li>Corte</li><li>Barba</li><li>Sobrancelha</li></ul>
+            </div>
+            <span class="etiqueta">Exemplo</span>
+          </div>
+          <h3>Landing page para o seu negócio</h3>
+          <p>Uma página que mostra o que você faz e leva o cliente direto para o seu WhatsApp.</p>
+          <ul class="inclui">
+            <li>Apresenta o que você oferece, para quem e onde atende</li>
+            <li>Botão de WhatsApp sempre à mão</li>
+            <li>Feita para abrir bem no celular</li>
+            <li>Com as cores e o jeito da sua marca</li>
+          </ul>
+          <a class="botao" data-whats data-mensagem="Olá! Quero um orçamento de landing page para o meu negócio." href="https://wa.me/5518996950285">Pedir orçamento da landing page</a>
+        </article>
+        <article class="servico">
+          <div class="cena" aria-hidden="true">
+            <ul class="papo mini-papo ativo"><li class="cliente">Tem horário amanhã?</li><li class="agente">Tenho 9h30 ou 14h. Qual prefere?</li><li class="cliente">9h30</li></ul>
+          </div>
+          <h3>Atendente de IA no WhatsApp</h3>
+          <p>Responde seus clientes e marca horários no número que você já usa.</p>
+          <ul class="inclui">
+            <li>Tira dúvidas e sugere horários livres</li>
+            <li>Confirma, cancela e remarca na conversa</li>
+            <li>Lembra o cliente 24h antes</li>
+            <li>Mostra a agenda num painel com login só seu</li>
+          </ul>
+          <a class="botao" data-whats data-mensagem="Olá! Quero saber como funciona o atendimento automático pelo WhatsApp." href="https://wa.me/5518996950285">Quero o atendente de IA</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="conversa" class="secao" data-secao="conversa">
+    <div class="contem conversa-grade">
+      <div data-revelar>
+        <h2>Veja o atendente de IA trabalhando</h2>
+        <p>Escolha o ramo e acompanhe um horário sendo marcado.</p>
+        <div class="ramos" role="group" aria-label="Ramo do negócio">
+          <button type="button" class="ramo" data-ramo="barbearia" aria-pressed="true">Barbearia</button>
+          <button type="button" class="ramo" data-ramo="clínica" aria-pressed="false">Clínica</button>
+          <button type="button" class="ramo" data-ramo="academia" aria-pressed="false">Academia</button>
+          <button type="button" class="ramo" data-ramo="escola" aria-pressed="false">Escola</button>
+        </div>
+        <a class="botao" data-ramo-link href="https://wa.me/5518996950285" target="_blank" rel="noopener">Quero no meu negócio</a>
+      </div>
+      <div data-revelar>
+        <div class="chat hud">
+          <p class="chat-topo"><span data-ramo-nome>Sua barbearia</span><span data-ramo-hora>02:47</span></p>
+          <div class="papos" aria-live="polite">
+            <ul class="papo ativo" data-ramo="barbearia" data-nome="Sua barbearia" data-hora="02:47">
+              <li class="cliente">Dá pra cortar sexta de manhã?</li>
+              <li class="agente">Dá sim. Tenho sexta às 9h30 com o Rafa. Pode ser?</li>
+              <li class="cliente">Pode</li>
+              <li class="agente">Marcado: sexta, 9h30. Te lembro na quinta.</li>
+            </ul>
+            <ul class="papo" data-ramo="clínica" data-nome="Sua clínica" data-hora="23:12">
+              <li class="cliente">Preciso remarcar minha consulta</li>
+              <li class="agente">Claro. Tenho quarta às 14h ou quinta às 10h.</li>
+              <li class="cliente">Quinta</li>
+              <li class="agente">Remarcado: quinta, 10h. Te lembro na quarta.</li>
+            </ul>
+            <ul class="papo" data-ramo="academia" data-nome="Sua academia" data-hora="05:20">
+              <li class="cliente">Tem horário pra conhecer a academia?</li>
+              <li class="agente">Tenho terça às 7h ou quarta às 18h. Qual prefere?</li>
+              <li class="cliente">Terça</li>
+              <li class="agente">Marcado: terça, 7h. Te lembro na segunda.</li>
+            </ul>
+            <ul class="papo" data-ramo="escola" data-nome="Sua escola" data-hora="22:36">
+              <li class="cliente">Queria visitar a escola com meu filho</li>
+              <li class="agente">Posso marcar quinta às 16h ou sexta às 9h.</li>
+              <li class="cliente">Sexta</li>
+              <li class="agente">Marcado: sexta, 9h. Te lembro na quinta.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="nota">Simulação com mensagens de exemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="entrega" class="secao" data-secao="entrega">
+    <div class="contem">
+      <div class="entrega-topo" data-revelar>
+        <h2>O que você recebe</h2>
+        <p>Quatro peças prontas para o dia a dia do seu negócio.</p>
+      </div>
+      <div class="entregas" data-revelar>
+        <article class="entrega">
+          <div class="vitrine" role="img" aria-label="Exemplo de landing page aberta num computador e num celular">
+            <div class="tela-pc">
+              <div class="barra"><i></i><i></i><i></i></div>
+              <div class="pc-corpo">
+                <p class="t-marca">Sua clínica</p>
+                <p class="t-titulo">Consulta marcada sem fila de espera</p>
+                <span class="t-botao">Falar no WhatsApp</span>
+                <div class="t-blocos"><em></em><em></em><em></em></div>
+              </div>
+            </div>
+            <div class="tela-cel">
+              <p class="t-marca">Sua clínica</p>
+              <p class="t-titulo">Consulta marcada sem fila</p>
+              <span class="t-botao">WhatsApp</span>
+              <em></em><em></em>
+            </div>
+          </div>
+          <h3>Sua landing page</h3>
+          <p>No computador e no celular, com o WhatsApp à vista.</p>
+        </article>
+
+        <article class="entrega">
+          <div class="vitrine" role="img" aria-label="Exemplo de conversa em que o atendente de IA remarca um horário">
+            <div class="cel-papo">
+              <p class="cel-topo"><span>Sua barbearia</span><span>23:41</span></p>
+              <ul class="papo ativo">
+                <li class="cliente">Não vou conseguir ir amanhã</li>
+                <li class="agente">Tenho sábado às 10h com o Rafa. Pode ser?</li>
+                <li class="cliente">Pode</li>
+                <li class="agente">Remarcado: sábado, 10h.</li>
+              </ul>
+            </div>
+          </div>
+          <h3>Atendente de IA</h3>
+          <p>Marca, cancela e remarca no seu número, a qualquer hora.</p>
+        </article>
+
+        <article class="entrega">
+          <div class="vitrine" role="img" aria-label="Exemplo do painel de agenda com agendados, realizados e cancelados">
+            <div class="painel">
+              <div class="painel-contas">
+                <p><b>2</b>Agendados</p>
+                <p><b>1</b>Realizados</p>
+                <p><b>1</b>Cancelados</p>
+              </div>
+              <ul class="painel-lista">
+                <li><time>09:30</time><span>Ana · Corte</span><small class="s-ok">Realizado</small></li>
+                <li><time>10:00</time><span>Bruno · Barba</span><small class="s-ag">Agendado</small></li>
+                <li><time>11:30</time><span>Carla · Corte</span><small class="s-ag">Agendado</small></li>
+                <li><time>14:00</time><span>Diego · Corte</span><small class="s-no">Cancelado</small></li>
+              </ul>
+            </div>
+          </div>
+          <h3>Painel da sua agenda</h3>
+          <p>Seus horários ao vivo, com login só seu.</p>
+        </article>
+
+        <article class="entrega">
+          <div class="vitrine" role="img" aria-label="Exemplo de lembrete enviado ao cliente um dia antes do horário">
+            <div class="cel-papo">
+              <p class="cel-topo"><span>Sua academia</span><span>07:00</span></p>
+              <ul class="papo ativo">
+                <li class="agente">Oi, Júlia. Lembrete: amanhã, terça, às 7h, sua aula experimental.</li>
+                <li class="cliente">Obrigada</li>
+              </ul>
+            </div>
+          </div>
+          <h3>Lembrete 24h antes</h3>
+          <p>O cliente recebe o aviso no WhatsApp um dia antes.</p>
+        </article>
+      </div>
+      <p class="nota" data-revelar>Telas de exemplo, com nomes fictícios.</p>
+    </div>
+  </section>
+
+  <section id="pagina" class="secao landing" data-secao="frase">
+    <div class="contem" data-revelar>
+      <p class="frase-grande">Esta página que você está vendo foi feita pela Automatech. <span class="tom">A próxima pode ser a do seu negócio.</span></p>
+      <a class="botao" data-whats data-mensagem="Olá! Quero um orçamento de landing page para o meu negócio." href="https://wa.me/5518996950285">Pedir orçamento da landing page</a>
+    </div>
+  </section>
+
+  <section id="preco" class="secao" data-secao="preco">
+    <div class="contem">
+      <h2 data-revelar>Quanto custa cada serviço</h2>
+      <div class="tabela" data-revelar>
+        <div>
+          <h3>Atendente de IA</h3>
+          <p class="valor">R$ 289</p>
+          <p>por mês, sem fidelidade. Inclui manutenção, suporte pelo WhatsApp, atualizações e backup dos dados.</p>
+          <p><strong>Implantação de R$ 450</strong>, em pagamento único. Inclui configuração, painel e treinamento.</p>
+          <p class="garantia"><strong>Garantia de 7 dias.</strong> Se não ficar satisfeito na primeira semana, devolvemos 100% do valor pago.</p>
+        </div>
+        <div>
+          <h3>Landing page</h3>
+          <p class="valor">Sob orçamento</p>
+          <p>O valor depende do que a sua página precisa ter. Conte pelo WhatsApp o que você faz e receba a proposta.</p>
+          <a class="botao" data-whats data-mensagem="Olá! Quero um orçamento de landing page para o meu negócio." href="https://wa.me/5518996950285">Pedir orçamento da landing page</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Perguntas sobre os serviços</h2>
+      <div data-revelar>
+        <details class="pergunta"><summary>Como começa o atendente de IA?</summary>
+          <ol class="passos-lista">
+            <li><strong>Você aprova</strong> e o contrato é fechado em minutos.</li>
+            <li><strong>Paga o setup</strong> e a implantação começa em até 24h.</li>
+            <li><strong>A gente configura</strong> WhatsApp, IA, painel e base de dados.</li>
+            <li><strong>Você assiste</strong> a um vídeo de 30 minutos e começa a usar.</li>
+          </ol>
+        </details>
+        <details class="pergunta"><summary>Preciso contratar os dois?</summary><p>Não. Você pode contratar só a landing page, só o atendente de IA ou os dois.</p></details>
+        <details class="pergunta"><summary>Preciso trocar meu número?</summary><p>Não. O atendente funciona no número de WhatsApp que você já usa.</p></details>
+        <details class="pergunta"><summary>E se eu não gostar do atendente?</summary><p>Você tem 7 dias de garantia. Se não ficar satisfeito na primeira semana, devolvemos 100% do valor pago.</p></details>
+        <details class="pergunta"><summary>Preciso entender de tecnologia?</summary><p>Não. A gente configura tudo, e um vídeo de 30 minutos mostra como usar o atendente.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="secao contato" data-secao="visita">
+    <div class="contem" data-revelar>
+      <h2>Conte o que o seu negócio precisa</h2>
+      <div class="contato-dados">
+        <a class="botao botao--grande" data-whats href="https://wa.me/5518996950285"><span>Falar no WhatsApp</span><small>(18) 99695-0285</small></a>
+        <a href="mailto:thomazzvivo@gmail.com">thomazzvivo@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contem rodape-linha">
+    <a href="#inicio" class="marca" aria-label="Automatech, voltar ao início"><img src="assets/logo-robo.png" alt="" class="marca-logo" width="44" height="44"><span class="marca-texto">automatech</span></a>
+    <p>Presidente Prudente, SP</p>
+    <p>© <span data-ano>2026</span> Automatech</p>
+  </div>
+</footer>
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Falar no WhatsApp" href="https://wa.me/5518996950285">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="nova.js"></script>
 </body>
 </html>

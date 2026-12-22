@@ -1,0 +1,29 @@
+/* Versão nova da abertura: texto à esquerda, vídeo do robô à direita, toca uma vez */
+.abertura {
+  --fade-x: 9%; --fade-y: 12%;
+  display: grid; align-items: center; gap: var(--e6);
+  grid-template-columns: minmax(0, 1fr) min(57vw, calc((100vw - var(--borda)) * 0.6));
+  min-height: max(100svh, 560px); padding: 77px 0 var(--e5) var(--borda); /* texto na mesma linha do logo */
+  background: var(--fundo); overflow: hidden;
+}
+.abertura h1 { font-size: clamp(36px, 3.8vw, 60px); }
+.abertura .apoio { font-size: clamp(17px, 1.3vw, 20px); color: var(--texto); max-width: 36ch; margin-bottom: var(--e6); }
+.abertura-midia { min-width: 0; }
+.abertura-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--fundo);
+  /* quatro bordas se desfazendo na cor do fundo */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent),
+                      linear-gradient(to bottom, transparent, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent),
+              linear-gradient(to bottom, transparent, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent);
+  mask-composite: intersect;
+}
+
+/* Tablet e celular: texto e botões em cima, vídeo inteiro embaixo */
+@media (max-width: 1023px) {
+  .abertura { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 104px 0 var(--e5); gap: var(--e5); }
+  .abertura-texto { padding-inline: var(--borda); }
+  .abertura .apoio { max-width: 34rem; }
+  .abertura { --fade-x: 6%; --fade-y: 10%; }
+}

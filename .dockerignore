@@ -1,0 +1,7 @@
+.git
+.gitignore
+.dockerignore
+.claude
+Dockerfile
+CLAUDE.md
+CLAUDE.Local.md
