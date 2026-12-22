@@ -12,3 +12,4 @@ A landing antiga (fundo `#0C1117`, fonte Inter) foi substituída em 21/12/2026 e
 - Não alterar preços (implantação R$ 450, mensalidade R$ 289) sem aprovação.
 - Não alterar o número de WhatsApp sem aprovação.
 - Push só com pedido do Thomaz.
+- **Nunca remover `googleb5b4e4bbbf9dd32f.html`** da raiz (ao lado do `index.html`): é a verificação do site no Google Search Console. Sem ele, o Google perde a confirmação de propriedade. Não mudar o nome nem o conteúdo.
