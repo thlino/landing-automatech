@@ -120,58 +120,6 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
 }
 .menu-botao:active { transform: scale(0.98); }
 
-/* ── Abertura cinematográfica ──────────────────────────────────────────── */
-.cine { position: relative; height: var(--altura, 420svh); }
-.cine-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--fundo); }
-.cine-poster, .cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.js .cine-canvas:not(.pronto) { opacity: 0; }
-/* Escurece só o lado onde está o texto, na própria cor do fundo (sem outra matiz) */
-.cine-sombra { position: absolute; inset: 0; pointer-events: none; transition: opacity var(--medio) var(--ease); }
-.cine-sombra--topo { background: linear-gradient(to bottom, color-mix(in srgb, var(--fundo) 70%, transparent), transparent 22%); }
-.cine-sombra--base { background: linear-gradient(to top, var(--fundo) 0%, color-mix(in srgb, var(--fundo) 55%, transparent) 22%, transparent 48%); }
-.cine-sombra--esquerda { background: linear-gradient(to right, color-mix(in srgb, var(--fundo) 78%, transparent) 0%, color-mix(in srgb, var(--fundo) 35%, transparent) 40%, transparent 64%); }
-.cine-sombra--direita { background: linear-gradient(to left, color-mix(in srgb, var(--fundo) 78%, transparent) 0%, color-mix(in srgb, var(--fundo) 35%, transparent) 40%, transparent 64%); opacity: 0; /* decorativo */ }
-.cine[data-lado="direita"] .cine-sombra--esquerda { opacity: 0; /* decorativo */ }
-.cine[data-lado="direita"] .cine-sombra--direita { opacity: 1; }
-
-.momento {
-  position: absolute; left: var(--gutter); bottom: clamp(48px, 12svh, 128px);
-  width: min(620px, calc(100% - 2 * var(--gutter)));
-}
-.momento--direita { left: auto; right: var(--gutter); }
-.momento .apoio { font-size: clamp(17px, 1.35vw, 21px); color: var(--texto); max-width: 34ch; margin-bottom: var(--e6); }
-.momento .destaque {
-  font-family: var(--fonte-titulo); font-size: clamp(26px, 2.8vw, 44px); line-height: 1.18;
-  color: var(--texto); margin: 0 0 var(--e5); text-wrap: balance;
-}
-.momento .destaque:last-child { margin-bottom: 0; }
-/* A posição de leitura vem do quadro efetivamente desenhado. */
-.js:not(.estatico) .momento:not(.ativo) { visibility: hidden; pointer-events: none; }
-.js:not(.estatico) .momento.ativo > * {
-  opacity: var(--leitura, 1);
-  translate: 0 var(--subida, 0);
-  visibility: var(--visivel, visible);
-}
-.js:not(.estatico) .momento.ativo > .destaque {
-  clip-path: inset(var(--recorte-topo, 0) -5% var(--recorte-base, 0) -5%);
-}
-
-/* Modo estático: sem JavaScript ou com movimento reduzido. Pôster numa tela, os outros momentos logo abaixo. */
-html:not(.js) .cine, html.estatico .cine { height: auto; }
-html:not(.js) .cine-palco, html.estatico .cine-palco {
-  position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 100svh;
-}
-html:not(.js) .cine-poster, html.estatico .cine-poster,
-html:not(.js) .cine-sombra, html.estatico .cine-sombra { grid-area: 1 / 1; position: relative; }
-html:not(.js) .cine-canvas, html.estatico .cine-canvas,
-html:not(.js) .cine-sombra--direita, html.estatico .cine-sombra--direita { display: none; }
-html:not(.js) .momento, html.estatico .momento {
-  position: relative; inset: auto; width: auto; max-width: 640px; opacity: 1; visibility: visible; transform: none;
-  margin: var(--e8) var(--gutter) 0;
-}
-html:not(.js) .momento--primeiro, html.estatico .momento--primeiro { grid-area: 1 / 1; align-self: end; margin-bottom: clamp(48px, 12svh, 128px); }
-html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bottom: var(--secao-y); }
-
 /* ── Seções (base) ─────────────────────────────────────────────────────── */
 .secao { padding-block: var(--secao-y); position: relative; }
 .secao + .secao { border-top: 1px solid var(--linha); }
@@ -282,9 +230,7 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   .menu-botao { display: inline-flex; }
   .topo { gap: var(--e3); }
   .botao--topo { display: none; }
-  .momento, .momento--direita { left: var(--gutter); right: var(--gutter); width: auto; bottom: clamp(40px, 8svh, 72px); }
-  .cine-sombra--esquerda, .cine-sombra--direita { opacity: 0 !important; /* decorativo */ }
-  .cine-sombra--base { background: linear-gradient(to top, var(--fundo) 0%, color-mix(in srgb, var(--fundo) 70%, transparent) 38%, transparent 70%); }
+
   .item { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -292,15 +238,6 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js [data-revelar] { opacity: 1; transform: none; }
 }
-
-/* Progresso do filme. Sem legenda ou contador. */
-.cine-progresso { display:none }
-html.js:not(.estatico) .cine-progresso {
-  display:block; position:absolute; inset:auto var(--gutter) max(16px, env(safe-area-inset-bottom)) var(--gutter);
-  height:2px; background:var(--linha-forte); pointer-events:none;
-}
-.cine-progresso::before { content:""; display:block; height:100%; background:var(--acento); transform-origin:left; transform:scaleX(var(--andamento,0)) }
-
 
 /* ══ Automatech ══════════════════════════════════════════════════════════ */
 .botao { font-weight: 600; background: var(--whats); color: var(--whats-icone); border-radius: 999px; }
@@ -311,24 +248,11 @@ html.js:not(.estatico) .cine-progresso {
 .marca { gap: var(--e3); }
 .marca-logo { height: 44px; }
 .marca-texto { font-weight: 800; letter-spacing: -0.03em; }
-.momento .destaque { font-weight: 800; letter-spacing: -0.03em; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.08; margin-bottom: var(--e4); }
-.momento .apoio:last-child { margin-bottom: 0; }
 
-/* Topo e abertura alinhados à mesma margem das seções */
-.topo { padding-inline: var(--borda); }
-.momento { left: var(--borda); }
-.relogio { right: var(--borda); }
-html.js:not(.estatico) .cine-progresso { left: var(--borda); right: var(--borda); }
-.cine.manha .cine-sombra--topo { opacity: 0; /* decorativo */ }
-.cine.manha .cine-sombra--esquerda { opacity: 0.6; }
+/* Topo alinhado à mesma margem das seções */
+.topo { padding-inline: max(var(--gutter), calc((100% - var(--largura)) / 2 + var(--gutter))); } /* 100% desconta a barra de rolagem; 100vw não */
+
 .passos li::before { font-weight: 800; }
-
-/* Relógio da abertura: acompanha a rolagem nos dois sentidos */
-.relogio {
-  position: absolute; bottom: clamp(48px, 12svh, 128px); margin: 0;
-  font: 800 clamp(72px, 12vw, 190px)/0.8 var(--fonte-titulo); letter-spacing: -0.03em; white-space: nowrap;
-  font-variant-numeric: tabular-nums; color: var(--acento); pointer-events: none;
-}
 
 /* Conversa de exemplo */
 .hud { position: relative; background: var(--superficie); border: 1px solid var(--linha); }
@@ -386,18 +310,15 @@ html:not(.js) .ramos { display: none; }
   .conversa-grade, .precos, .landing-topo, .pontos { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
 }
 @media (max-width: 760px) {
-  .relogio { right: auto; left: var(--gutter); top: 84px; bottom: auto; font-size: 27vw; transition: color var(--medio) var(--ease); }
-  .relogio.claro { color: var(--fundo); }
+
   .chat { padding: var(--e4); }
   .papo li { max-width: 88%; }
   .contato-dados .botao { width: 100%; }
-  .momento:not(.momento--primeiro) .apoio { padding-right: 64px; } /* espaço do botão flutuante */
+  
 }
-html:not(.js) .momento, html.estatico .momento { left: auto; margin-inline: var(--borda); }
-html:not(.js) .relogio, html.estatico .relogio { display: none; }
+
 .menu a, .botao--topo { white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 960px) { .topo, .menu { gap: var(--e4); } }
-@media (max-width: 760px) and (max-height: 640px) { .relogio { display: none; } }
 
 /* Dois serviços com o mesmo peso */
 .servicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e6); margin-top: var(--e7); }
@@ -509,3 +430,6 @@ html:not(.js) .relogio, html.estatico .relogio { display: none; }
 @media (max-width: 420px) { .lp { padding: var(--e3) var(--e4) var(--e4); } .lp .t-titulo { font-size: 19px; } .lp-servicos li { font-size: 11px; padding-top: 14px; } }
 /* Tablet em pé: topo sem aperto (a seção da conversa continua na página) */
 @media (min-width: 761px) and (max-width: 900px) { .menu a[href="#conversa"] { display: none; } }
+
+/* Celular: menos vazio entre as seções */
+@media (max-width: 760px) { :root { --secao-y: 64px; } }
